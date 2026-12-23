@@ -376,19 +376,19 @@ export const projects: Project[] = [
     screenshots: [{ screenshots: storeScreenshots("natural-solutions", 6, 540, 1080) }],
   },
   {
-    slug: "ghassal-lundria",
-    name: "Ghassal & Lundria",
+    slug: "ghassal",
+    name: "Ghassal",
     categories: ["services"],
     featured: false,
     icon: "sparkles",
-    accent: ["#3b82f6", "#a855f7"],
+    accent: ["#7c3aed", "#a855f7"],
     summary: {
-      en: "Home and car cleaning service apps — from order placement to service completion.",
-      ar: "تطبيقات خدمات تنظيف المنازل والسيارات — من تقديم الطلب حتى إتمام الخدمة.",
+      en: "Home and car cleaning service app — from order placement to service completion.",
+      ar: "تطبيق خدمات تنظيف المنازل والسيارات — من تقديم الطلب حتى إتمام الخدمة.",
     },
     description: {
-      en: "Ghassal and Lundria are service apps that assist customers with home and car cleaning, providing a seamless experience from order placement to service completion.",
-      ar: "غسّال ولاندريا تطبيقا خدمات يساعدان العملاء في تنظيف المنازل والسيارات، ويوفّران تجربة سلسة من تقديم الطلب حتى إتمام الخدمة.",
+      en: "Ghassal is a service app that assists customers with home and car cleaning, providing a seamless experience from order placement to service completion. It ships as a customer app and a driver app.",
+      ar: "غسّال تطبيق خدمات يساعد العملاء في تنظيف المنازل والسيارات، ويوفّر تجربة سلسة من تقديم الطلب حتى إتمام الخدمة. ويتكوّن من تطبيق للعملاء وتطبيق للسائقين.",
     },
     features: [
       { en: "Home cleaning services", ar: "خدمات تنظيف المنازل" },
@@ -397,8 +397,8 @@ export const projects: Project[] = [
     ],
     responsibilities: [
       {
-        en: "Developed the Ghassal and Lundria service apps.",
-        ar: "تطوير تطبيقي الخدمات غسّال ولاندريا.",
+        en: "Developed the Ghassal service app.",
+        ar: "تطوير تطبيق الخدمات غسّال.",
       },
     ],
     technologies: ["Flutter", "Dart"],
@@ -407,22 +407,87 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.ghassal_laundry_client",
       appStore: "https://apps.apple.com/us/app/%D8%BA%D8%B3-%D8%A7%D9%84-ghassal/id6502697090",
     },
-    extraLinks: [
+    appLinks: [
       {
-        label: "Lundria — App Store",
-        url: "https://apps.apple.com/us/app/lundria-%D9%84%D8%A7%D9%86%D8%AF%D8%B1%D9%8A%D8%A7/id6738888015",
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.ghassal_laundry_client",
+        appStore: "https://apps.apple.com/us/app/%D8%BA%D8%B3-%D8%A7%D9%84-ghassal/id6502697090",
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.ghassal.driver",
+        appStore:
+          "https://apps.apple.com/us/app/%D8%BA%D8%B3-%D8%A7%D9%84-%D8%B3%D8%A7%D8%A6%D9%82-ghassal-driver/id6502642160",
       },
     ],
-    appIcon: "/projects/ghassal-lundria/icon.webp",
+    appIcon: "/projects/ghassal/icon.webp",
     screenshots: [
       {
-        label: { en: "Ghassal", ar: "غسّال" },
-        screenshots: storeScreenshots("ghassal-lundria", 5, 500, 1080),
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        screenshots: storeScreenshots("ghassal", 5, 500, 1080),
       },
       {
-        label: { en: "Lundria", ar: "لاندريا" },
-        icon: "/projects/ghassal-lundria/lundria-icon.webp",
-        screenshots: storeScreenshots("ghassal-lundria", 4, 498, 1080, "lundria-"),
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        icon: "/projects/ghassal/driver-icon.webp",
+        screenshots: storeScreenshots("ghassal", 5, 540, 1080, "driver-"),
+      },
+    ],
+  },
+  {
+    slug: "lundria",
+    name: "Lundria",
+    categories: ["services"],
+    featured: false,
+    icon: "sparkles",
+    accent: ["#1d4ed8", "#0ea5e9"],
+    summary: {
+      en: "Home and car cleaning service app — from order placement to service completion.",
+      ar: "تطبيق خدمات تنظيف المنازل والسيارات — من تقديم الطلب حتى إتمام الخدمة.",
+    },
+    description: {
+      en: "Lundria is a service app that assists customers with home and car cleaning, providing a seamless experience from order placement to service completion. It ships as a customer app and a driver app.",
+      ar: "لاندريا تطبيق خدمات يساعد العملاء في تنظيف المنازل والسيارات، ويوفّر تجربة سلسة من تقديم الطلب حتى إتمام الخدمة. ويتكوّن من تطبيق للعملاء وتطبيق للسائقين.",
+    },
+    features: [
+      { en: "Home cleaning services", ar: "خدمات تنظيف المنازل" },
+      { en: "Car cleaning services", ar: "خدمات تنظيف السيارات" },
+      { en: "End-to-end order flow", ar: "رحلة طلب متكاملة" },
+    ],
+    responsibilities: [
+      {
+        en: "Developed the Lundria service app.",
+        ar: "تطوير تطبيق الخدمات لاندريا.",
+      },
+    ],
+    technologies: ["Flutter", "Dart"],
+    platforms: ["Android", "iOS"],
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.laundrya.client",
+      appStore: "https://apps.apple.com/us/app/lundria-%D9%84%D8%A7%D9%86%D8%AF%D8%B1%D9%8A%D8%A7/id6738888015",
+    },
+    appLinks: [
+      {
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.laundrya.client",
+        appStore: "https://apps.apple.com/us/app/lundria-%D9%84%D8%A7%D9%86%D8%AF%D8%B1%D9%8A%D8%A7/id6738888015",
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.laundryadriver",
+        appStore:
+          "https://apps.apple.com/us/app/lundria-driver-%D9%84%D8%A7%D9%86%D8%AF%D8%B1%D9%8A%D8%A7-%D8%B3%D8%A7%D8%A6%D9%82/id6739209483",
+      },
+    ],
+    appIcon: "/projects/lundria/icon.webp",
+    screenshots: [
+      {
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        screenshots: storeScreenshots("lundria", 5, 540, 1080),
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        icon: "/projects/lundria/driver-icon.webp",
+        screenshots: storeScreenshots("lundria", 6, 540, 1080, "driver-"),
       },
     ],
   },

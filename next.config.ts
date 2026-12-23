@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|ar)/projects/ghassal-lundria",
+        destination: "/:locale/projects/ghassal",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
