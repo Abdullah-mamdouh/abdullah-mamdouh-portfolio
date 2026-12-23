@@ -244,8 +244,34 @@ export const projects: Project[] = [
     responsibilities: [],
     technologies: ["Flutter", "Dart", "Maps", "REST APIs"],
     platforms: ["Android", "iOS"],
-    // PLACEHOLDER: add store links when available.
-    links: { googlePlay: null, appStore: null },
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.droob.customer",
+      appStore: "https://apps.apple.com/us/app/droobna-customer/id6748900710",
+    },
+    appLinks: [
+      {
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.droob.customer",
+        appStore: "https://apps.apple.com/us/app/droobna-customer/id6748900710",
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.droobna.driver",
+        appStore: "https://apps.apple.com/us/app/droobna-driver/id6748942051",
+      },
+    ],
+    appIcon: "/projects/droobna/icon.webp",
+    screenshots: [
+      {
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        screenshots: storeScreenshots("droobna", 5, 540, 1080),
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        icon: "/projects/droobna/driver-icon.webp",
+        screenshots: storeScreenshots("droobna", 6, 540, 1080, "driver-"),
+      },
+    ],
   },
   {
     slug: "mizan",

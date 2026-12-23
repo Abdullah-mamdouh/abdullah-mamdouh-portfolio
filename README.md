@@ -138,7 +138,7 @@ Cards and the detail-page hero show two screenshots on the project's accent grad
 Search the code for `PLACEHOLDER`. Remaining items:
 
 - `src/data/experience.ts`: responsibilities for Zetaton, MIND, Algoriza, GRIP, and Freelance, which the CV lists without details.
-- `src/data/projects.ts`: responsibilities for To-Nine, El Fayrouz, Droobna, Mizan, WAKKT, I Honey Herb, and Infancia; store links and screenshots for Droobna; the exact tech stack for Mizan and WAKKT.
+- `src/data/projects.ts`: responsibilities for To-Nine, El Fayrouz, Droobna, Mizan, WAKKT, I Honey Herb, and Infancia; the exact tech stack for Mizan and WAKKT.
 - `src/data/profile.ts`: university name (optional).
 
 ## Deployment (Vercel, free Hobby plan)
