@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/lib/types";
+import type { Project, Screenshot } from "@/lib/types";
 import { projectIcons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +11,8 @@ type ProjectIllustrationProps = {
 };
 
 /**
- * Shows the project screenshot when `project.image` is set, otherwise renders an
- * original SVG illustration (phone silhouettes on a branded gradient).
+ * Shows the cover image when `project.image` is set, then a composition of the store
+ * screenshots, otherwise an original SVG illustration (phone silhouettes on a branded gradient).
  */
 export function ProjectIllustration({
   project,
@@ -23,6 +23,36 @@ export function ProjectIllustration({
   const [from, to] = project.accent;
   const Icon = projectIcons[project.icon];
   const id = `illu-${project.slug}`;
+  const [front, back = front] = project.screenshots?.flatMap((set) => set.screenshots) ?? [];
+
+  if (!project.image && front && back) {
+    return (
+      <div
+        className={cn("relative overflow-hidden", className)}
+        style={{ backgroundImage: `linear-gradient(135deg, ${from}e6, ${to}e6)` }}
+        aria-hidden
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.18)_1.2px,transparent_1.2px)] [background-size:16px_16px]" />
+        <div className="absolute -top-1/4 -right-[10%] aspect-square w-1/2 rounded-full bg-white/10" />
+        <PhoneShot shot={back} priority={priority} className="top-[16%] left-[51%] h-[96%] rotate-[8deg]" />
+        <PhoneShot shot={front} priority={priority} className="top-[8%] left-[27%] h-[96%] -rotate-[8deg]" />
+        {project.appIcon ? (
+          <Image
+            src={project.appIcon}
+            alt=""
+            width={44}
+            height={44}
+            priority={priority}
+            className="absolute start-4 bottom-4 size-11 rounded-2xl bg-white shadow-lg ring-2 ring-white/80"
+          />
+        ) : (
+          <div className="absolute start-4 bottom-4 grid size-11 place-items-center rounded-2xl bg-white/90 shadow-lg" style={{ color: from }}>
+            <Icon className="size-5" />
+          </div>
+        )}
+      </div>
+    );
+  }
 
   if (project.image) {
     return (
@@ -83,6 +113,26 @@ export function ProjectIllustration({
       </svg>
       <div className="absolute start-4 bottom-4 grid size-11 place-items-center rounded-2xl bg-white/90 shadow-lg backdrop-blur" style={{ color: from }}>
         <Icon className="size-5" />
+      </div>
+    </div>
+  );
+}
+
+function PhoneShot({ shot, priority, className }: { shot: Screenshot; priority: boolean; className: string }) {
+  return (
+    <div
+      className={cn("absolute rounded-[14%/6.5%] bg-[#0b1020] p-[2.5%] shadow-2xl shadow-black/40", className)}
+      style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+    >
+      <div className="relative h-full w-full overflow-hidden rounded-[11%/5%] bg-white">
+        <Image
+          src={shot.src}
+          alt=""
+          fill
+          priority={priority}
+          sizes="(min-width: 1024px) 200px, 30vw"
+          className="object-cover object-top"
+        />
       </div>
     </div>
   );

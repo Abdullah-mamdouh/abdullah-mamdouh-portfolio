@@ -1,4 +1,16 @@
-import type { Localized, Project, ProjectCategory } from "@/lib/types";
+import type { Localized, Project, ProjectCategory, Screenshot } from "@/lib/types";
+
+/**
+ * Screenshots saved as /public/projects/<slug>/<prefix>screen-<n>.webp, all of one size.
+ * They come from the apps' public store listings.
+ */
+function storeScreenshots(slug: string, count: number, width: number, height: number, prefix = ""): Screenshot[] {
+  return Array.from({ length: count }, (_, index) => ({
+    src: `/projects/${slug}/${prefix}screen-${index + 1}.webp`,
+    width,
+    height,
+  }));
+}
 
 /**
  * Projects reflect Abdullah's development work on these apps — the apps and brands
@@ -57,6 +69,8 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.ruut.ruutapp.saldwich",
       appStore: "https://apps.apple.com/us/app/saldwich/id1538574421",
     },
+    appIcon: "/projects/saldwich/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("saldwich", 5, 499, 1080) }],
   },
   {
     slug: "to-nine",
@@ -152,6 +166,18 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.sahl.fayrouz",
       appStore: "https://apps.apple.com/us/app/fayrouz-%D9%81%D9%8A%D8%B1%D9%88%D8%B2/id6756233912",
     },
+    appIcon: "/projects/el-fayrouz/icon.webp",
+    screenshots: [
+      {
+        label: { en: "Client App", ar: "تطبيق العميل" },
+        screenshots: storeScreenshots("el-fayrouz", 6, 540, 1080),
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        icon: "/projects/el-fayrouz/driver-icon.webp",
+        screenshots: storeScreenshots("el-fayrouz", 4, 540, 1080, "driver-"),
+      },
+    ],
   },
   {
     slug: "droobna",
@@ -214,6 +240,8 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.sahl.mizan",
       appStore: "https://apps.apple.com/us/app/mizan-%D9%85%D9%8A%D8%B2%D8%A7%D9%86/id6756309010",
     },
+    appIcon: "/projects/mizan/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("mizan", 6, 500, 1080) }],
   },
   {
     slug: "wakkt",
@@ -245,6 +273,8 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.zetaton.wakkt",
       appStore: "https://apps.apple.com/us/app/wakkt/id6463806342",
     },
+    appIcon: "/projects/wakkt/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("wakkt", 4, 499, 1080) }],
   },
   {
     slug: "natural-solutions",
@@ -278,6 +308,8 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.sahlsolution.eya_laundry",
       appStore: "https://apps.apple.com/us/app/inatural-services/id6475007739",
     },
+    appIcon: "/projects/natural-solutions/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("natural-solutions", 6, 540, 1080) }],
   },
   {
     slug: "ghassal-lundria",
@@ -317,6 +349,18 @@ export const projects: Project[] = [
         url: "https://apps.apple.com/us/app/lundria-%D9%84%D8%A7%D9%86%D8%AF%D8%B1%D9%8A%D8%A7/id6738888015",
       },
     ],
+    appIcon: "/projects/ghassal-lundria/icon.webp",
+    screenshots: [
+      {
+        label: { en: "Ghassal", ar: "غسّال" },
+        screenshots: storeScreenshots("ghassal-lundria", 5, 500, 1080),
+      },
+      {
+        label: { en: "Lundria", ar: "لاندريا" },
+        icon: "/projects/ghassal-lundria/lundria-icon.webp",
+        screenshots: storeScreenshots("ghassal-lundria", 4, 498, 1080, "lundria-"),
+      },
+    ],
   },
   {
     slug: "i-honey-herb",
@@ -347,6 +391,8 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.mind.i_honey_herb",
       appStore: "https://apps.apple.com/app/i-honey-herb/id6502867691",
     },
+    appIcon: "/projects/i-honey-herb/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("i-honey-herb", 6, 608, 1080) }],
   },
   {
     slug: "infancia",
@@ -377,6 +423,8 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.mind.new_infancia",
       appStore: "https://apps.apple.com/app/infancia/id6667117096",
     },
+    appIcon: "/projects/infancia/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("infancia", 6, 608, 1080) }],
   },
 ];
 

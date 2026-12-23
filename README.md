@@ -15,7 +15,7 @@ A fast, bilingual (English / Arabic), fully static site built with Next.js, Type
 - **Downloadable CV** at `/cv/Abdullah-Mamdouh-CV.pdf`.
 - **SEO:** per-page metadata, canonical and `hreflang` alternates, Open Graph and Twitter cards with generated OG images (site and per project), `sitemap.xml`, `robots.txt`, JSON-LD `Person` schema.
 - **Accessibility:** skip link, visible focus styles, ARIA labels, keyboard-friendly mobile menu (focus trap and Escape to close), `prefers-reduced-motion` support.
-- **Performance:** everything is prerendered (SSG), uses `next/font` and `next/image`, CSS-only hero entrance animations, and SVG illustrations instead of heavy images.
+- **Performance:** everything is prerendered (SSG), uses `next/font` and `next/image`, CSS-only hero entrance animations, and small WebP store screenshots (lazy-loaded) with SVG illustrations as the fallback.
 
 ## Tech stack
 
@@ -69,7 +69,7 @@ src/
 └── types/
 public/
 ├── cv/Abdullah-Mamdouh-CV.pdf
-└── projects/                       # Optional project screenshots
+└── projects/<slug>/                # App icons and store screenshots (WebP)
 ```
 
 ## Getting started
@@ -108,7 +108,7 @@ All content lives in typed files in `src/data/`. Each user-facing string has bot
 
 1. Append an object to the `projects` array in `src/data/projects.ts`, following the `Project` type in `src/lib/types.ts`.
 2. Give it a unique `slug`. The detail pages `/en/projects/<slug>` and `/ar/projects/<slug>`, the OG image, and the sitemap entries are generated automatically.
-3. Optional: add a screenshot to `public/projects/` and set `image: "/projects/<file>.png"`. Without one, a branded SVG illustration is generated from `accent` and `icon`.
+3. Optional: add images (see [Project images](#project-images)). Without them, a branded SVG illustration is generated from `accent` and `icon`.
 4. Keep `responsibilities` limited to verified facts. An empty array hides that section, and `null` store links are hidden too.
 
 ### Edit translations
@@ -120,14 +120,24 @@ All content lives in typed files in `src/data/`. Each user-facing string has bot
 
 - CV: replace `public/cv/Abdullah-Mamdouh-CV.pdf`, keeping the same file name, or update `CV_PATH` in `src/data/site.ts`.
 - Favicon: `src/app/icon.svg`.
-- Project screenshots: `public/projects/`, referenced through each project's `image` field.
+- Project images: see below.
+
+### Project images
+
+App icons and phone screenshots come from each app's public Google Play or App Store listing and live in `public/projects/<slug>/` as `icon.webp` and `screen-<n>.webp`. A second app in the same project uses a prefix, for example `driver-icon.webp` and `driver-screen-1.webp`.
+
+- `appIcon`: path to the app icon (256×256 WebP).
+- `screenshots`: one set per app, with an optional `label` and `icon`. The `storeScreenshots(slug, count, width, height, prefix?)` helper in `src/data/projects.ts` builds the list. Every screenshot in a set must have the given pixel size.
+- `image`: optional 16:10 cover that replaces the generated preview.
+
+Cards and the detail-page hero show two screenshots on the project's accent gradient, with the app icon. The detail page also has a scrollable screenshot gallery with a lightbox. Keep screenshots about 1080px tall and under 200 KB; the current files are 10–46 KB each.
 
 ### Placeholders to complete
 
 Search the code for `PLACEHOLDER`. Remaining items:
 
 - `src/data/experience.ts`: responsibilities for Zetaton, MIND, Algoriza, GRIP, and Freelance, which the CV lists without details.
-- `src/data/projects.ts`: responsibilities for To-Nine, El Fayrouz, Droobna, Mizan, WAKKT, I Honey Herb, and Infancia; store links for To-Nine and Droobna; the exact tech stack for Mizan and WAKKT.
+- `src/data/projects.ts`: responsibilities for To-Nine, El Fayrouz, Droobna, Mizan, WAKKT, I Honey Herb, and Infancia; store links and screenshots for To-Nine and Droobna; the exact tech stack for Mizan and WAKKT.
 - `src/data/profile.ts`: university name (optional).
 
 ## Deployment (Vercel, free Hobby plan)

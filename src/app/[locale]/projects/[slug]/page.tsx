@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectIllustration } from "@/components/projects/ProjectIllustration";
+import { ScreenshotGallery } from "@/components/projects/ScreenshotGallery";
 import { AppleIcon, GooglePlayIcon } from "@/components/ui/BrandIcons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
@@ -81,6 +82,27 @@ export default async function ProjectPage({ params }: PageProps) {
             />
           </Reveal>
         </div>
+
+        {project.screenshots?.length ? (
+          <Reveal>
+            <section aria-labelledby="screenshots-title" className="mt-16">
+              <h2 id="screenshots-title" className="text-2xl font-bold text-fg">
+                {d.screenshots}
+              </h2>
+              <p className="mt-2 mb-6 flex items-start gap-2 text-sm text-fg-subtle">
+                <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {d.screenshotsNote}
+              </p>
+              <ScreenshotGallery
+                appName={project.name}
+                appIcon={project.appIcon}
+                sets={project.screenshots}
+                locale={locale}
+                labels={d}
+              />
+            </section>
+          </Reveal>
+        ) : null}
 
         <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_320px]">
           <div className="space-y-12">

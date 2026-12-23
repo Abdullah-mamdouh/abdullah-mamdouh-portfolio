@@ -24,6 +24,22 @@ export type ProjectApp = {
   features: Localized[];
 };
 
+/** An image file in /public with its intrinsic size (used to reserve layout space). */
+export type Screenshot = {
+  src: string;
+  width: number;
+  height: number;
+};
+
+/** Screenshots of one app taken from its public store listing. */
+export type ScreenshotSet = {
+  /** Shown above the set when a project has several apps (e.g. a driver app). */
+  label?: Localized;
+  /** App icon for this set when it differs from the project's `appIcon`. */
+  icon?: string;
+  screenshots: Screenshot[];
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -41,8 +57,15 @@ export type Project = {
   /** Additional public links (e.g. a sibling app). */
   extraLinks?: { label: string; url: string }[];
   apps?: ProjectApp[];
-  /** Optional screenshot in /public (e.g. "/projects/saldwich.png"). Falls back to an SVG illustration. */
+  /**
+   * Optional wide (16:10) cover image in /public that replaces the generated preview.
+   * Without it, the preview is composed from `screenshots`, or an SVG illustration.
+   */
   image?: string;
+  /** App icon in /public taken from the public store listing (e.g. "/projects/saldwich/icon.webp"). */
+  appIcon?: string;
+  /** Phone screenshots from the public store listings, one set per app. */
+  screenshots?: ScreenshotSet[];
   /** Two hex colors used for the generated illustration and accents. */
   accent: [string, string];
   /** Lucide icon key used in the generated illustration. */

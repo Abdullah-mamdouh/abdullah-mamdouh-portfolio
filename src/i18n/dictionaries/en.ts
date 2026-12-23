@@ -118,6 +118,18 @@ export const en = {
       "This page describes my development experience on this project. The app, brand, and all related rights belong to their respective owners. No confidential information or proprietary code is shared.",
     moreProjects: "More projects",
     next: "Next project",
+    screenshots: "Screenshots",
+    screenshotsNote:
+      "Screenshots and icons from the public store listings. The app and brand belong to their respective owners.",
+    screenshotAlt: "{app} screenshot {n} of {total}",
+    appIconAlt: "{app} app icon",
+    enlarge: "view larger",
+    galleryPrevious: "Previous screenshots",
+    galleryNext: "Next screenshots",
+    viewerLabel: "Screenshot viewer",
+    viewerPrevious: "Previous screenshot",
+    viewerNext: "Next screenshot",
+    viewerClose: "Close",
   },
   achievements: {
     eyebrow: "Achievements",
