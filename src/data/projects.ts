@@ -305,7 +305,7 @@ export const projects: Project[] = [
       appStore: "https://apps.apple.com/us/app/mizan-%D9%85%D9%8A%D8%B2%D8%A7%D9%86/id6756309010",
     },
     appIcon: "/projects/mizan/icon.webp",
-    screenshots: [{ screenshots: storeScreenshots("mizan", 6, 500, 1080) }],
+    screenshots: [{ screenshots: storeScreenshots("mizan", 6, 540, 1080) }],
   },
   {
     slug: "wakkt",
