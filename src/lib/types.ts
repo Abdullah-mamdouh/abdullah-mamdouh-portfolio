@@ -8,7 +8,8 @@ export type ProjectCategory =
   | "education"
   | "fintech"
   | "hr"
-  | "services";
+  | "services"
+  | "social";
 
 export type StoreLinks = {
   /** Google Play URL, or null when not available yet. */
@@ -78,7 +79,7 @@ export type Project = {
   /** Two hex colors used for the generated illustration and accents. */
   accent: [string, string];
   /** Lucide icon key used in the generated illustration. */
-  icon: "utensils" | "store" | "bus" | "car" | "wallet" | "badge" | "sparkles" | "leaf" | "baby";
+  icon: "utensils" | "store" | "bus" | "car" | "wallet" | "badge" | "sparkles" | "leaf" | "baby" | "users";
 };
 
 export type Experience = {

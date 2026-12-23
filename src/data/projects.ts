@@ -492,6 +492,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "hls",
+    name: "HLS (Al Horreya)",
+    categories: ["social"],
+    featured: false,
+    icon: "users",
+    accent: ["#4338ca", "#f43f5e"],
+    summary: {
+      en: "School community app for reconnecting with old classmates, with exclusive offers and a jobs section.",
+      ar: "تطبيق لمجتمع المدرسة للتواصل من جديد مع زملاء الدراسة القدامى، مع عروض حصرية وقسم للوظائف.",
+    },
+    description: {
+      en: "HLS (Al Horreya) is a social platform by MIND for reuniting with old classmates and staying connected with your school community — reminiscing about school days, planning reunions, or simply keeping in touch. The app also offers users exclusive offers and deals, plus a dedicated jobs section with opportunities across various industries.",
+      ar: "HLS (الحرية) منصة اجتماعية من MIND للمّ الشمل مع زملاء الدراسة القدامى والبقاء على تواصل مع مجتمع المدرسة، سواء لاستعادة ذكريات أيام الدراسة أو التخطيط للقاءات أو مجرد البقاء على اتصال. كما يقدّم التطبيق عروضًا وصفقات حصرية للمستخدمين، إلى جانب قسم مخصّص للوظائف يضم فرصًا في مختلف المجالات.",
+    },
+    features: [
+      { en: "Reconnect with old classmates", ar: "التواصل مع زملاء الدراسة القدامى" },
+      { en: "School community", ar: "مجتمع المدرسة" },
+      { en: "Reunion planning", ar: "التخطيط للقاءات" },
+      { en: "Exclusive offers and deals", ar: "عروض وصفقات حصرية" },
+      { en: "Jobs section", ar: "قسم الوظائف" },
+      { en: "Networking", ar: "بناء العلاقات المهنية" },
+    ],
+    // PLACEHOLDER: add verified responsibilities.
+    responsibilities: [],
+    technologies: ["Flutter", "Dart"],
+    platforms: ["Android", "iOS"],
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.mind.alhorreya",
+      appStore: "https://apps.apple.com/us/app/hls/id6742778664",
+    },
+    appIcon: "/projects/hls/icon.webp",
+    screenshots: [{ screenshots: storeScreenshots("hls", 5, 540, 1080) }],
+  },
+  {
     slug: "i-honey-herb",
     name: "I Honey Herb",
     categories: ["e-commerce"],
@@ -565,6 +599,7 @@ export const categoryLabels: Record<ProjectCategory, Localized> = {
   fintech: { en: "FinTech", ar: "التقنية المالية" },
   hr: { en: "HR / Business", ar: "الموارد البشرية" },
   services: { en: "Services", ar: "الخدمات" },
+  social: { en: "Social Networking", ar: "التواصل الاجتماعي" },
 };
 
 export function getProject(slug: string): Project | undefined {

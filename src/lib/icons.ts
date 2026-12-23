@@ -20,6 +20,7 @@ import {
   Sparkles,
   Store,
   Trophy,
+  Users,
   Utensils,
   Wallet,
   Wrench,
@@ -37,6 +38,7 @@ export const projectIcons: Record<Project["icon"], LucideIcon> = {
   sparkles: Sparkles,
   leaf: Leaf,
   baby: Baby,
+  users: Users,
 };
 
 export const skillIcons: Record<SkillGroup["icon"], LucideIcon> = {
