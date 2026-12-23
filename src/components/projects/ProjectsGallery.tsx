@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { categoryLabels, getUsedCategories, projects } from "@/data/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
+import { PROJECT_FILTER_EVENT } from "@/lib/project-filter";
 import type { ProjectCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ProjectCard } from "./ProjectCard";
@@ -14,6 +15,23 @@ type Filter = ProjectCategory | "all";
 export function ProjectsGallery({ locale, dict }: { locale: Locale; dict: Dictionary["projects"] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const categories = useMemo(() => getUsedCategories(), []);
+  const filterRow = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onFilter = (event: Event) => setFilter((event as CustomEvent<ProjectCategory>).detail);
+    window.addEventListener(PROJECT_FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(PROJECT_FILTER_EVENT, onFilter);
+  }, []);
+
+  // Scrolls only the chip row (horizontal on phones), never the page.
+  useEffect(() => {
+    const row = filterRow.current;
+    const chip = row?.querySelector<HTMLElement>(`[data-filter="${filter}"]`);
+    if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
+    const rowBox = row.getBoundingClientRect();
+    const chipBox = chip.getBoundingClientRect();
+    row.scrollBy({ left: chipBox.left + chipBox.width / 2 - (rowBox.left + rowBox.width / 2), behavior: "smooth" });
+  }, [filter]);
 
   const visible = useMemo(() => {
     const sorted = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
@@ -32,6 +50,7 @@ export function ProjectsGallery({ locale, dict }: { locale: Locale; dict: Dictio
   return (
     <div>
       <div
+        ref={filterRow}
         role="group"
         aria-label={dict.filterLabel}
         className="-mx-5 mb-10 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
@@ -42,6 +61,7 @@ export function ProjectsGallery({ locale, dict }: { locale: Locale; dict: Dictio
             <button
               key={item.id}
               type="button"
+              data-filter={item.id}
               aria-pressed={selected}
               onClick={() => setFilter(item.id)}
               className={cn(

@@ -1,15 +1,24 @@
 import { Boxes, Gauge, GraduationCap, Languages, Layers, Plug, Radio, Smartphone, Briefcase } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { DomainList } from "@/components/projects/DomainList";
 import { Tag } from "@/components/ui/Tag";
 import { profile } from "@/data/profile";
+import { getDomains } from "@/data/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 const highlightIcons = [Smartphone, Boxes, Layers, Plug, Radio, Gauge];
 
+// Arabic domain labels often contain "و" themselves, so a plain comma list reads clearer.
+function formatList(locale: Locale, items: string[]) {
+  return locale === "ar" ? items.join("، ") : new Intl.ListFormat(locale, { type: "conjunction" }).format(items);
+}
+
 export function About({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { education } = profile;
+  const domains = getDomains();
+  const domainLabels = domains.map((domain) => domain.label[locale]);
 
   return (
     <Section id="about" eyebrow={dict.about.eyebrow} title={dict.about.title}>
@@ -17,7 +26,7 @@ export function About({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <div>
           <Reveal className="space-y-5 text-base leading-relaxed text-fg-muted sm:text-lg">
             {dict.about.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              <p key={paragraph.slice(0, 24)}>{paragraph.replace("{domains}", formatList(locale, domainLabels))}</p>
             ))}
           </Reveal>
 
@@ -59,15 +68,19 @@ export function About({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </Reveal>
 
           <Reveal delay={0.05} className="glass rounded-2xl p-6">
-            <h3 className="mb-4 flex items-center gap-2 font-semibold text-fg">
+            <h3 className="flex items-center gap-2 font-semibold text-fg">
               <Briefcase className="size-5 text-primary" aria-hidden />
               {dict.about.domainsTitle}
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {profile.domains.map((domain) => (
-                <Tag key={domain.en}>{domain[locale]}</Tag>
-              ))}
-            </div>
+            <p className="mt-1 mb-3 text-xs text-fg-subtle">{dict.about.domainsHint}</p>
+            <DomainList
+              separator={locale === "ar" ? "، " : ", "}
+              domains={domains.map((domain) => ({
+                category: domain.category,
+                label: domain.label[locale],
+                apps: domain.projects.map((project) => project.name),
+              }))}
+            />
           </Reveal>
 
           <Reveal delay={0.1} className="glass rounded-2xl p-6">

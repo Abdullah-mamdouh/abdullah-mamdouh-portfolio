@@ -591,14 +591,18 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Project categories double as the business domains shown in the About section and the
+ * hero stats, so a new project's categories update them automatically.
+ */
 export const categoryLabels: Record<ProjectCategory, Localized> = {
   "food-delivery": { en: "Food Delivery", ar: "توصيل الطعام" },
-  "e-commerce": { en: "E-Commerce", ar: "التجارة الإلكترونية" },
-  transportation: { en: "Transportation", ar: "النقل" },
-  education: { en: "Education", ar: "التعليم" },
+  "e-commerce": { en: "E-Commerce & Marketplaces", ar: "التجارة الإلكترونية والأسواق الرقمية" },
+  transportation: { en: "Transportation & Ride Booking", ar: "النقل وحجز الرحلات" },
+  education: { en: "Education & Childcare", ar: "التعليم ورعاية الأطفال" },
   fintech: { en: "FinTech", ar: "التقنية المالية" },
-  hr: { en: "HR / Business", ar: "الموارد البشرية" },
-  services: { en: "Services", ar: "الخدمات" },
+  hr: { en: "HR & Workforce", ar: "الموارد البشرية وشؤون الموظفين" },
+  services: { en: "Laundry & Cleaning Services", ar: "خدمات الغسيل والتنظيف" },
   social: { en: "Social Networking", ar: "التواصل الاجتماعي" },
 };
 
@@ -609,4 +613,15 @@ export function getProject(slug: string): Project | undefined {
 export function getUsedCategories(): ProjectCategory[] {
   const used = new Set(projects.flatMap((project) => project.categories));
   return (Object.keys(categoryLabels) as ProjectCategory[]).filter((category) => used.has(category));
+}
+
+export type Domain = { category: ProjectCategory; label: Localized; projects: Project[] };
+
+/** Business domains with the projects in each, in `categoryLabels` order. */
+export function getDomains(): Domain[] {
+  return getUsedCategories().map((category) => ({
+    category,
+    label: categoryLabels[category],
+    projects: projects.filter((project) => project.categories.includes(category)),
+  }));
 }

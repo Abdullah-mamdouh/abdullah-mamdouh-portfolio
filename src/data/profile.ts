@@ -24,14 +24,6 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/abdullah-mamdouh-084191211/",
     codeforces: "https://codeforces.com/profile/Abdullah_Mamdouh",
   },
-  domains: [
-    { en: "Food Delivery", ar: "توصيل الطعام" },
-    { en: "Transportation", ar: "النقل" },
-    { en: "E-Commerce", ar: "التجارة الإلكترونية" },
-    { en: "HR", ar: "الموارد البشرية" },
-    { en: "Education", ar: "التعليم" },
-    { en: "FinTech", ar: "التقنية المالية" },
-  ] satisfies Localized[],
   languages: [
     { en: "Arabic — Native", ar: "العربية — اللغة الأم" },
     { en: "English — Very Good", ar: "الإنجليزية — جيد جدًا" },

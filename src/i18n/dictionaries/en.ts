@@ -52,7 +52,7 @@ export const en = {
     eyebrow: "About Me",
     title: "Engineering mobile products that scale",
     paragraphs: [
-      "I'm a Senior Flutter Developer based in Cairo, Egypt, building production apps for Android, iOS, and Desktop from a single, maintainable codebase. My work spans Food Delivery, Transportation, E-Commerce, HR, Education, and FinTech.",
+      "I'm a Senior Flutter Developer based in Cairo, Egypt, building production apps for Android, iOS, and Desktop from a single, maintainable codebase. My work spans {domains}.",
       "I care about architecture as much as pixels: Clean Architecture, SOLID principles, and predictable state management keep apps easy to evolve. I integrate REST APIs, payment gateways like Apple Pay, real-time communication, and push notifications — and I optimize performance so apps feel fast.",
       "A competitive programming background sharpened my problem-solving, and I'm actively growing my full-stack skills with TypeScript, React, Next.js, and Node.js.",
     ],
@@ -67,6 +67,7 @@ export const en = {
     educationTitle: "Education",
     languagesTitle: "Languages",
     domainsTitle: "Domains",
+    domainsHint: "Industries my apps serve — select one to see its projects.",
   },
   skills: {
     eyebrow: "Skills",

@@ -56,7 +56,7 @@ src/
 ├── data/                           # ← Edit site content here
 │   ├── profile.ts                  # Name, title, intro, email, socials, education
 │   ├── experience.ts               # Work history
-│   ├── projects.ts                 # Projects and categories
+│   ├── projects.ts                 # Projects and categories (categories are also the About "Domains")
 │   ├── skills.ts                   # Skill groups
 │   ├── achievements.ts             # Highlights
 │   └── site.ts                     # Site URL, Formspree ID, CV path

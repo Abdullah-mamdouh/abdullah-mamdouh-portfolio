@@ -2,7 +2,7 @@ import { ArrowRight, Download, Mail } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { getUsedCategories, projects } from "@/data/projects";
 import { CV_PATH } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -12,7 +12,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const stats = [
     { value: `${profile.yearsOfExperience}+`, label: dict.hero.yearsLabel },
     { value: `${projects.length}`, label: dict.hero.projectsLabel },
-    { value: `${profile.domains.length}`, label: dict.hero.domainsLabel },
+    { value: `${getUsedCategories().length}`, label: dict.hero.domainsLabel },
   ];
 
   return (
