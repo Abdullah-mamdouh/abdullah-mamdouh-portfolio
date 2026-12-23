@@ -100,8 +100,34 @@ export const projects: Project[] = [
     responsibilities: [],
     technologies: ["Flutter", "Dart", "REST APIs", "Firebase", "Payment Integrations"],
     platforms: ["Android", "iOS"],
-    // PLACEHOLDER: add store links when available.
-    links: { googlePlay: null, appStore: null },
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.app_tonine_client.sahl",
+      appStore: "https://apps.apple.com/us/app/tonine-party/id6757800910",
+    },
+    appLinks: [
+      {
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.app_tonine_client.sahl",
+        appStore: "https://apps.apple.com/us/app/tonine-party/id6757800910",
+      },
+      {
+        label: { en: "Merchant App", ar: "تطبيق التاجر" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.toNineStore.sahl",
+        appStore: "https://apps.apple.com/us/app/tonine-party-for-vendor/id6757811445",
+      },
+    ],
+    appIcon: "/projects/to-nine/icon.webp",
+    screenshots: [
+      {
+        label: { en: "Customer App", ar: "تطبيق العملاء" },
+        screenshots: storeScreenshots("to-nine", 4, 540, 1080),
+      },
+      {
+        label: { en: "Merchant App", ar: "تطبيق التاجر" },
+        icon: "/projects/to-nine/merchant-icon.webp",
+        screenshots: storeScreenshots("to-nine", 4, 540, 1080, "merchant-"),
+      },
+    ],
   },
   {
     slug: "el-fayrouz",
@@ -166,6 +192,18 @@ export const projects: Project[] = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.sahl.fayrouz",
       appStore: "https://apps.apple.com/us/app/fayrouz-%D9%81%D9%8A%D8%B1%D9%88%D8%B2/id6756233912",
     },
+    appLinks: [
+      {
+        label: { en: "Client App", ar: "تطبيق العميل" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.sahl.fayrouz",
+        appStore: "https://apps.apple.com/us/app/fayrouz-%D9%81%D9%8A%D8%B1%D9%88%D8%B2/id6756233912",
+      },
+      {
+        label: { en: "Driver App", ar: "تطبيق السائق" },
+        googlePlay: "https://play.google.com/store/apps/details?id=com.sahl.fayrouze_driver",
+        appStore: "https://apps.apple.com/us/app/el-fayrouz-driver/id6790690248",
+      },
+    ],
     appIcon: "/projects/el-fayrouz/icon.webp",
     screenshots: [
       {

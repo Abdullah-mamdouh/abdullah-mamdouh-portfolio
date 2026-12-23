@@ -110,6 +110,7 @@ All content lives in typed files in `src/data/`. Each user-facing string has bot
 2. Give it a unique `slug`. The detail pages `/en/projects/<slug>` and `/ar/projects/<slug>`, the OG image, and the sitemap entries are generated automatically.
 3. Optional: add images (see [Project images](#project-images)). Without them, a branded SVG illustration is generated from `accent` and `icon`.
 4. Keep `responsibilities` limited to verified facts. An empty array hides that section, and `null` store links are hidden too.
+5. For a project with several apps (for example a customer app and a merchant app), add `appLinks`: one entry per app with a bilingual `label` and its store links. They replace `links` on the detail page, so include the main app too.
 
 ### Edit translations
 
@@ -137,7 +138,7 @@ Cards and the detail-page hero show two screenshots on the project's accent grad
 Search the code for `PLACEHOLDER`. Remaining items:
 
 - `src/data/experience.ts`: responsibilities for Zetaton, MIND, Algoriza, GRIP, and Freelance, which the CV lists without details.
-- `src/data/projects.ts`: responsibilities for To-Nine, El Fayrouz, Droobna, Mizan, WAKKT, I Honey Herb, and Infancia; store links and screenshots for To-Nine and Droobna; the exact tech stack for Mizan and WAKKT.
+- `src/data/projects.ts`: responsibilities for To-Nine, El Fayrouz, Droobna, Mizan, WAKKT, I Honey Herb, and Infancia; store links and screenshots for Droobna; the exact tech stack for Mizan and WAKKT.
 - `src/data/profile.ts`: university name (optional).
 
 ## Deployment (Vercel, free Hobby plan)

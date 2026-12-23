@@ -11,8 +11,8 @@ import { categoryLabels, getProject, projects } from "@/data/projects";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildAlternates } from "@/lib/seo";
-import type { Project } from "@/lib/types";
-import type { ReactNode } from "react";
+import type { StoreLinks } from "@/lib/types";
+import { Fragment, type ReactNode } from "react";
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
 
@@ -46,7 +46,12 @@ export default async function ProjectPage({ params }: PageProps) {
   const d = dict.projectDetail;
   const index = projects.findIndex((item) => item.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
-  const hasLinks = Boolean(project.links.googlePlay || project.links.appStore || project.extraLinks?.length);
+  const storeApps: { label?: string; links: StoreLinks }[] = project.appLinks
+    ? project.appLinks.map(({ label, ...links }) => ({ label: label[locale], links }))
+    : [{ links: project.links }];
+  const hasLinks = Boolean(
+    storeApps.some(({ links }) => links.googlePlay || links.appStore) || project.extraLinks?.length,
+  );
 
   return (
     <article className="relative pt-24 pb-20 sm:pt-28">
@@ -71,7 +76,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">{project.name}</h1>
             <p className="mt-4 text-lg leading-relaxed text-fg-muted">{project.summary[locale]}</p>
-            <StoreButtons project={project} labels={d} />
+            <StoreButtons apps={storeApps} labels={d} />
           </Reveal>
           <Reveal delay={0.1}>
             <ProjectIllustration
@@ -195,12 +200,26 @@ export default async function ProjectPage({ params }: PageProps) {
             <SidebarCard icon={<ExternalLink className="size-4" aria-hidden />} title={d.links}>
               {hasLinks ? (
                 <ul className="space-y-2 text-sm">
-                  {project.links.googlePlay ? (
-                    <StoreLink href={project.links.googlePlay} label={d.googlePlay} newTab={dict.a11y.opensInNewTab} />
-                  ) : null}
-                  {project.links.appStore ? (
-                    <StoreLink href={project.links.appStore} label={d.appStore} newTab={dict.a11y.opensInNewTab} />
-                  ) : null}
+                  {storeApps.map(({ label, links }) => {
+                    const items = (
+                      <>
+                        {links.googlePlay ? (
+                          <StoreLink href={links.googlePlay} label={d.googlePlay} newTab={dict.a11y.opensInNewTab} />
+                        ) : null}
+                        {links.appStore ? (
+                          <StoreLink href={links.appStore} label={d.appStore} newTab={dict.a11y.opensInNewTab} />
+                        ) : null}
+                      </>
+                    );
+                    if (!label) return <Fragment key="main">{items}</Fragment>;
+                    if (!links.googlePlay && !links.appStore) return null;
+                    return (
+                      <li key={label} className="pb-1">
+                        <span className="block text-xs font-semibold text-fg-subtle">{label}</span>
+                        <ul className="mt-1 space-y-1.5">{items}</ul>
+                      </li>
+                    );
+                  })}
                   {project.extraLinks?.map((link) => (
                     <StoreLink key={link.url} href={link.url} label={link.label} newTab={dict.a11y.opensInNewTab} />
                   ))}
@@ -260,16 +279,18 @@ function StoreLink({ href, label, newTab }: { href: string; label: string; newTa
 }
 
 function StoreButtons({
-  project,
+  apps,
   labels,
 }: {
-  project: Project;
+  apps: { label?: string; links: StoreLinks }[];
   labels: { googlePlay: string; appStore: string };
 }) {
-  const buttons = [
-    { href: project.links.googlePlay, label: labels.googlePlay, Icon: GooglePlayIcon, caption: "GET IT ON" },
-    { href: project.links.appStore, label: labels.appStore, Icon: AppleIcon, caption: "Download on the" },
-  ].filter((button): button is typeof button & { href: string } => Boolean(button.href));
+  const buttons = apps
+    .flatMap(({ label, links }) => [
+      { href: links.googlePlay, label: labels.googlePlay, Icon: GooglePlayIcon, caption: label ?? "GET IT ON" },
+      { href: links.appStore, label: labels.appStore, Icon: AppleIcon, caption: label ?? "Download on the" },
+    ])
+    .filter((button): button is typeof button & { href: string } => Boolean(button.href));
 
   if (buttons.length === 0) return null;
 

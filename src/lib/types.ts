@@ -17,6 +17,9 @@ export type StoreLinks = {
   appStore: string | null;
 };
 
+/** Store links of one app in a project that ships several apps (e.g. a client app and a driver app). */
+export type AppStoreLinks = StoreLinks & { label: Localized };
+
 /** A sub-application of a project (e.g. a client app and a driver app). */
 export type ProjectApp = {
   name: Localized;
@@ -53,7 +56,13 @@ export type Project = {
   responsibilities: Localized[];
   technologies: string[];
   platforms: string[];
+  /** Store links of the main app. */
   links: StoreLinks;
+  /**
+   * Store links grouped by app, for projects with several apps. When set, they are shown
+   * (labelled per app) instead of `links`, so list the main app here too.
+   */
+  appLinks?: AppStoreLinks[];
   /** Additional public links (e.g. a sibling app). */
   extraLinks?: { label: string; url: string }[];
   apps?: ProjectApp[];
