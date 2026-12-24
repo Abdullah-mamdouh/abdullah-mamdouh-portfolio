@@ -4,12 +4,14 @@ import {
   Boxes,
   Bus,
   Car,
+  ChartLine,
   CodeXml,
   CreditCard,
   Gauge,
   Globe,
   Layers,
   Leaf,
+  Megaphone,
   MonitorSmartphone,
   Plug,
   Puzzle,
@@ -23,6 +25,7 @@ import {
   Users,
   Utensils,
   Wallet,
+  Workflow,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -50,6 +53,10 @@ export const skillIcons: Record<SkillGroup["icon"], LucideIcon> = {
   wrench: Wrench,
   globe: Globe,
   code: CodeXml,
+  "credit-card": CreditCard,
+  chart: ChartLine,
+  megaphone: Megaphone,
+  workflow: Workflow,
 };
 
 export const achievementIcons: Record<Achievement["icon"], LucideIcon> = {

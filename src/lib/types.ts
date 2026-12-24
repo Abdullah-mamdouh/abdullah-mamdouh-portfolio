@@ -98,7 +98,19 @@ export type SkillGroup = {
   id: string;
   title: Localized;
   note?: Localized;
-  icon: "smartphone" | "layers" | "boxes" | "server" | "plug" | "wrench" | "globe" | "code";
+  icon:
+    | "smartphone"
+    | "layers"
+    | "boxes"
+    | "server"
+    | "plug"
+    | "wrench"
+    | "globe"
+    | "code"
+    | "credit-card"
+    | "chart"
+    | "megaphone"
+    | "workflow";
   skills: string[];
 };
 

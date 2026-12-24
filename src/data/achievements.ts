@@ -19,8 +19,8 @@ export const achievements: Achievement[] = [
     icon: "credit-card",
     title: { en: "Payment Integrations", ar: "تكامل بوابات الدفع" },
     description: {
-      en: "Integrated payment gateways including Apple Pay and online payment systems into live apps.",
-      ar: "دمج بوابات الدفع بما فيها Apple Pay وأنظمة الدفع الإلكتروني في تطبيقات فعلية.",
+      en: "Integrated payment gateways including Apple Pay, Tabby, and Tamara, with cart and checkout flows, into live apps.",
+      ar: "دمج بوابات الدفع بما فيها Apple Pay وTabby وTamara، مع سلة التسوق وعملية الدفع، في تطبيقات فعلية.",
     },
   },
   {
